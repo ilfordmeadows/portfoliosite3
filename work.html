@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&amp;family=Archivo+Black&amp;family=Pirata+One&amp;family=Archivo+Narrow:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<script src="./image-slot.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: #0C1A0C; }
+  ::selection { background: #EC5603; color: #0C1A0C; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @keyframes blink { 0%,49% { opacity: 1; } 50%,100% { opacity: 0; } }
+  @keyframes scan { from { background-position:0 0; } to { background-position:0 8px; } }
+  @keyframes bar { 0% { height:20%; } 50% { height:90%; } 100% { height:20%; } }
+
+  @media (max-width: 768px){
+    html, body { overflow-x:hidden !important; }
+    header, section, footer { padding-left:22px !important; padding-right:22px !important; }
+    nav { padding-left:20px !important; padding-right:20px !important; }
+    nav > div { gap:18px !important; }
+    [data-stack]{ grid-template-columns:1fr !important; gap:30px !important; }
+    [data-meta]{ grid-template-columns:1fr 1fr !important; }
+    [data-hero3]{ grid-template-columns:1fr !important; justify-items:center !important; gap:20px !important; width:100% !important; }
+    [data-hero3] > div{ text-align:center !important; }
+    [data-hero3] > div:nth-child(2){ width:92vw !important; }
+    [data-workrow]{ grid-template-columns:1fr !important; gap:10px !important; }
+    [data-workrow] image-slot{ width:100% !important; height:auto !important; aspect-ratio:16/9 !important; margin-top:6px !important; }
+  }
+</style>
+</helmet>
+<div style="background:#0C1A0C; font-family:'Archivo',sans-serif; color:#E8ECE4; min-height:100vh; overflow-x:hidden;">
+
+  <!-- NAV -->
+  <nav style="position:fixed; top:0; left:0; right:0; z-index:50; display:flex; align-items:center; justify-content:space-between; padding:20px 40px; background:linear-gradient(to bottom, #0C1A0C, rgba(12,26,12,0));">
+    <a href="index.html" class="js-logo" style="text-decoration:none; display:flex; align-items:flex-end; gap:2px; line-height:0.7; opacity:1; transition:opacity .3s ease;">
+      <span style="font-family:'Pirata One',serif; font-size:38px; color:#28C3C2;">J</span>
+      <span style="font-family:'Pirata One',serif; font-size:38px; color:#28C3C2; transform:rotate(180deg);">J</span>
+    </a>
+    <div style="display:flex; align-items:center; gap:34px; font-family:'Archivo',sans-serif; font-weight:700; font-size:13px; letter-spacing:0.14em; text-transform:uppercase;">
+      <a href="work.html" style="color:#EC5603; text-decoration:none;">Work</a>
+      <a href="about.html" style="color:#E8ECE4; text-decoration:none;" style-hover="color:#EC5603;">About</a>
+      <a href="#" data-em-user="josephadamlloyd" data-em-domain="gmail.com" style="color:#0C1A0C; background:#28C3C2; text-decoration:none; padding:9px 16px; border-radius:100px;" style-hover="background:#EC5603;">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HEADER -->
+  <header style="padding:150px 40px 40px;">
+    <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:24px; flex-wrap:wrap;">
+      <h1 style="margin:0; font-family:'Archivo Black',sans-serif; font-size:clamp(56px,12vw,180px); line-height:0.82; letter-spacing:-0.03em; color:#E8ECE4;">SELECTED<br><span style="color:#EC5603;">WORK</span></h1>
+      <p style="margin:0 0 12px; max-width:340px; font-size:16px; line-height:1.5; color:#9FB3A5;">Examples from a decade of in-house production — brief to delivery, on time and on budget.</p>
+    </div>
+  </header>
+
+  <!-- LEAD PROJECT — TV SHOWREEL -->
+  <section style="padding:50px 40px 80px; border-top:1px solid #1E3A22;">
+    <div data-stack style="display:grid; grid-template-columns:0.85fr 1.15fr; gap:56px; align-items:center;">
+      
+
+      <!-- ZIPTONE TV -->
+      <div>
+        <div style="display:flex; align-items:center; gap:10px; font-family:'Archivo',sans-serif; font-weight:800; font-size:12px; letter-spacing:0.18em; text-transform:uppercase; color:#EC5603; margin-bottom:18px;">
+          <span style="width: 7px; height: 7px; border-radius: 50%; background: rgb(236, 86, 3); animation: 1.4s steps(1) 0s infinite normal none running blink;"></span>
+          01 · Ad campaign</div>
+        <h2 style="margin:0; font-family:'Archivo',sans-serif; font-weight:900; font-size:clamp(34px,4.6vw,62px); line-height:1.0; letter-spacing:-0.02em;"><a href="snickers-bedtime.html" style="color:#E8ECE4; text-decoration:none;" style-hover="color:#EC5603;">Snickers Bedtime</a></h2>
+        <div style="font-family:'Archivo Narrow',sans-serif; font-weight:600; font-size:14px; letter-spacing:0.1em; text-transform:uppercase; color:#28C3C2; margin-top:14px;">SNICKERS · TV AD</div>
+        
+        <p style="margin: 22px 0 0; font-size: 16px; line-height: 1.6; color: #B8C7BC; max-width: 460px; width: 571px; height: 204px">A distracted dad mistakes his young son for NFL superstar <br>Josh Allen. Bringing this concept to life required hands-on <br>leadership across the project's entire lifecycle, from co-writing <br>the ad concept to production and budget management. <br>On-set responsibilities included capturing custom location photography and videography, while concurrently <br>architecting and leading the rollout for the spot’s <br>successful social media campaign.</p><a href="snickers-bedtime.html" style="display:inline-block; margin-top:28px; font-family:'Archivo',sans-serif; font-weight:700; font-size:14px; letter-spacing:0.1em; text-transform:uppercase; color:#0C1A0C; background:#28C3C2; padding:13px 22px; border-radius:100px; text-decoration:none;" style-hover="background:#EC5603;">View full project →</a>
+      </div><div style="display:flex; justify-content:center;">
+        <div style="width:min(100%,560px);">
+          <div style="position:relative; background:#0E2012; border:3px solid #28C3C2; border-radius:22px; padding:22px 22px 26px; box-shadow:0 0 0 6px #0C1A0C, 0 0 60px rgba(40,195,194,0.18); display:grid; grid-template-columns:1fr 64px; gap:18px;">
+            <!-- screen -->
+            <div onClick="{{ openLead }}" style="position:relative; cursor:pointer; border-radius:10px; overflow:hidden; aspect-ratio:4/3; background:#06120A; border:2px solid #123;">
+              <image-slot id="work-reel-thumb" src="snickers-bedtime.mp4" shape="rect" placeholder="showreel thumbnail" style="display:block; width:100%; height:100%;"></image-slot>
+              <div style="position:absolute; inset:0; background:repeating-linear-gradient(0deg, rgba(40,195,194,0.10) 0px, rgba(40,195,194,0.10) 1px, transparent 1px, transparent 4px); animation:scan 1s linear infinite; pointer-events:none;"></div>
+              <div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; pointer-events:none;">
+                
+              </div>
+              
+              
+            </div>
+            <!-- control panel -->
+            <div style="display:flex; flex-direction:column; align-items:center; justify-content:space-between; padding:6px 0;">
+              <div style="width:40px;height:40px;border-radius:50%;background:#0C1A0C;border:3px solid #EC5603;box-shadow:inset 0 0 0 4px #0E2012;"></div>
+              <div style="width:40px;height:40px;border-radius:50%;background:#0C1A0C;border:3px solid #2D6C5E;box-shadow:inset 0 0 0 4px #0E2012;"></div>
+              <div style="display:flex; flex-direction:column; gap:5px; width:36px;">
+                <div style="height:3px;background:#1E3A22;border-radius:2px;"></div>
+                <div style="height:3px;background:#1E3A22;border-radius:2px;"></div>
+                <div style="height:3px;background:#1E3A22;border-radius:2px;"></div>
+                <div style="height:3px;background:#1E3A22;border-radius:2px;"></div>
+              </div>
+            </div>
+          </div>
+          <!-- TV legs -->
+          <div style="display:flex; justify-content:space-between; padding:0 60px;">
+            <div style="width:14px;height:18px;background:#28C3C2;border-radius:0 0 6px 6px;"></div>
+            <div style="width:14px;height:18px;background:#28C3C2;border-radius:0 0 6px 6px;"></div>
+          </div>
+          <div style="text-align:center; margin-top:14px; font-family:'Archivo Narrow',sans-serif; font-weight:600; font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:#2D6C5E;">▲ CLICK THE SCREEN TO PLAY</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div style="border-top:1px solid #1E3A22; border-bottom:1px solid #1E3A22; overflow:hidden; white-space:nowrap; padding:16px 0;">
+    <div style="display:inline-block; animation:marquee 24s linear infinite; will-change:transform;">
+      <span style="font-family:'Archivo Black',sans-serif; font-size:26px; text-transform:uppercase; color:#1E3A22;">Trust with Brand Narrative&nbsp;✦&nbsp;PESO modeled RFP&nbsp;✦&nbsp;On time and in-budget&nbsp;✦&nbsp;Over a decade in global brand campaigns&nbsp;✦&nbsp;professional hands-on production knowledge&nbsp;✦&nbsp;Vendor Networks&nbsp;✦&nbsp;Rapid pace&nbsp;✦&nbsp;Modular creative&nbsp;✦&nbsp;Managing creative teams&nbsp;✦&nbsp;Trust with Brand Narrative&nbsp;✦&nbsp;PESO modeled RFP&nbsp;✦&nbsp;On time and in-budget&nbsp;✦&nbsp;Over a decade in global brand campaigns&nbsp;✦&nbsp;professional hands-on production knowledge&nbsp;✦&nbsp;Vendor Networks&nbsp;✦&nbsp;Rapid pace&nbsp;✦&nbsp;Modular creative&nbsp;✦&nbsp;Managing creative teams&nbsp;✦&nbsp;</span>
+    </div>
+  </div>
+
+  <!-- REMAINING PROJECTS -->
+  <section style="padding:30px 40px 60px;">
+    <sc-for list="{{ projects }}" as="p" hint-placeholder-count="4">
+
+      <!-- TV showreel row -->
+      <sc-if value="{{ p.tv }}" hint-placeholder-val="{{ true }}">
+        <div data-stack class="js-reveal" style="display:grid; grid-template-columns:0.95fr 1.05fr; gap:56px; align-items:center; padding:64px 0; border-bottom:1px solid #1E3A22;">
+          <div>
+            <div style="display:flex; align-items:center; gap:10px; font-family:'Archivo',sans-serif; font-weight:800; font-size:12px; letter-spacing:0.18em; text-transform:uppercase; color:#EC5603; margin-bottom:16px;">
+              <span style="width:7px;height:7px;border-radius:50%;background:#EC5603;animation:blink 1.4s steps(1) infinite;"></span>{{ p.eyebrow }}</div>
+            <h3 style="margin:0; font-family:'Archivo',sans-serif; font-weight:900; font-size:clamp(30px,4vw,54px); line-height:1.0; letter-spacing:-0.02em; color:#E8ECE4;">{{ p.title }}</h3>
+            <div style="font-family:'Archivo Narrow',sans-serif; font-weight:600; font-size:14px; letter-spacing:1.4px; text-transform:uppercase; color:#28C3C2; margin-top:12px;">{{ p.tag }}</div>
+            <div style="margin:18px 0 0; max-width:440px;">
+              <sc-for list="{{ p.descParas }}" as="para" hint-placeholder-count="2">
+                <p style="margin:0 0 14px; font-size:16px; line-height:1.6; color:#B8C7BC;">{{ para }}</p>
+              </sc-for>
+            </div>
+            <div style="display:flex; gap:30px; margin-top:24px; flex-wrap:wrap;">
+              <div>
+                
+                
+              </div>
+              <div>
+                
+                
+              </div>
+            </div>
+            <a href="{{ p.href }}" style="display:inline-block; margin-top:26px; font-family:'Archivo',sans-serif; font-weight:700; font-size:14px; letter-spacing:0.1em; text-transform:uppercase; color:#0C1A0C; background:#28C3C2; padding:13px 22px; border-radius:100px; text-decoration:none;" style-hover="background:#EC5603;">View project →</a>
+          </div>
+
+          <!-- ZIPTONE TV -->
+          <div style="display:flex; justify-content:center;">
+            <div style="width:min(100%,520px);">
+              <sc-if value="{{ p.award }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex; align-items:center; gap:10px; width:fit-content; margin:0 auto 16px; padding:9px 16px 9px 12px; border:1.5px solid #EC5603; border-radius:100px; background:rgba(236,86,3,0.10);">
+                  <sc-if value="{{ p.awDad }}" hint-placeholder-val="{{ false }}">
+                    <img src="dad-yellow-pencil.png" alt="D&amp;AD Yellow Pencil" style="height:36px; width:auto; display:block;">
+                  </sc-if>
+                  <sc-if value="{{ p.awCannes }}" hint-placeholder-val="{{ false }}">
+                    <img src="cannes-gold-lion.webp" alt="Cannes Gold Lion" style="height:36px; width:auto; display:block;">
+                    <img src="cannes-bronze-lion.webp" alt="Cannes Bronze Lion" style="height:36px; width:auto; display:block;">
+                  </sc-if>
+                  <sc-if value="{{ p.awClio }}" hint-placeholder-val="{{ false }}">
+                    <img src="clio-award.svg" alt="Clio Award" style="height:24px; width:auto; display:block;">
+                  </sc-if>
+                  <sc-if value="{{ p.awSabre }}" hint-placeholder-val="{{ false }}">
+                    <img src="sabre-award.png" alt="Sabre Award" style="height:36px; width:auto; display:block;">
+                  </sc-if>
+                  <span style="font-family:'Archivo',sans-serif; font-weight:800; font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:#E8ECE4;">{{ p.awardText }}</span>
+                </div>
+              </sc-if>
+              <div style="position:relative; background:#0E2012; border:3px solid #28C3C2; border-radius:22px; padding:22px 22px 26px; box-shadow:0 0 0 6px #0C1A0C, 0 0 60px rgba(40,195,194,0.18); display:grid; grid-template-columns:1fr 64px; gap:18px;">
+                <div onClick="{{ p.open }}" style="position:relative; cursor:pointer; border-radius:10px; overflow:hidden; aspect-ratio:4/3; background:#06120A; border:2px solid #123;">
+                  <image-slot id="{{ p.slot }}" src="{{ p.vid }}" shape="rect" placeholder="reel thumbnail" style="display:block; width:100%; height:100%;"></image-slot>
+                  <div style="position:absolute; inset:0; background:repeating-linear-gradient(0deg, rgba(40,195,194,0.10) 0px, rgba(40,195,194,0.10) 1px, transparent 1px, transparent 4px); animation:scan 1s linear infinite; pointer-events:none;"></div>
+                  <div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; pointer-events:none;">
+                    
+                  </div>
+                  
+                  
+                </div>
+                <div style="display:flex; flex-direction:column; align-items:center; justify-content:space-between; padding:6px 0;">
+                  <div style="width:40px;height:40px;border-radius:50%;background:#0C1A0C;border:3px solid #EC5603;box-shadow:inset 0 0 0 4px #0E2012;"></div>
+                  <div style="width:40px;height:40px;border-radius:50%;background:#0C1A0C;border:3px solid #2D6C5E;box-shadow:inset 0 0 0 4px #0E2012;"></div>
+                  <div style="display:flex; flex-direction:column; gap:5px; width:36px;">
+                    <div style="height:3px;background:#1E3A22;border-radius:2px;"></div>
+                    <div style="height:3px;background:#1E3A22;border-radius:2px;"></div>
+                    <div style="height:3px;background:#1E3A22;border-radius:2px;"></div>
+                    <div style="height:3px;background:#1E3A22;border-radius:2px;"></div>
+                  </div>
+                </div>
+              </div>
+              <div style="display:flex; justify-content:space-between; padding:0 60px;">
+                <div style="width:14px;height:18px;background:#28C3C2;border-radius:0 0 6px 6px;"></div>
+                <div style="width:14px;height:18px;background:#28C3C2;border-radius:0 0 6px 6px;"></div>
+              </div>
+              <div style="text-align:center; margin-top:14px; font-family:'Archivo Narrow',sans-serif; font-weight:600; font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:#2D6C5E;">▲ Click the screen to play</div>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- image row (no TV) -->
+      <sc-if value="{{ p.notv }}" hint-placeholder-val="{{ false }}">
+        <div data-stack class="js-reveal" style="display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; padding:64px 0; border-bottom:1px solid #1E3A22;">
+          <div style="display:block; width:100%; aspect-ratio:16/9; border-radius:6px; overflow:hidden; background:#06120A;">
+            <img src="scarjo-thumb.jpg" alt="Other Work" style="width:100%; height:100%; object-fit:cover; display:block;">
+          </div>
+          <div>
+            <div style="font-family:'Archivo Narrow',sans-serif; font-weight:700; font-size:14px; letter-spacing:0.12em; text-transform:uppercase; color:#2D6C5E;">{{ p.num }}</div>
+            <h3 style="margin:10px 0 0; font-family:'Archivo',sans-serif; font-weight:900; font-size:clamp(32px,4vw,54px); line-height:1.0; letter-spacing:-0.02em; color:#E8ECE4;">{{ p.title }}</h3>
+            <div style="font-family:'Archivo Narrow',sans-serif; font-weight:600; font-size:14px; letter-spacing:0.1em; text-transform:uppercase; color:#28C3C2; margin-top:12px;">{{ p.tag }}</div>
+            <p style="margin:18px 0 0; font-size:16px; line-height:1.6; color:#B8C7BC; max-width:440px;">{{ p.desc }}</p>
+            <div style="display:flex; gap:30px; margin-top:26px; flex-wrap:wrap;">
+              <div>
+                <div style="font-family:'Archivo Black',sans-serif; font-size:30px; color:#EC5603; line-height:0.9;">10+ YEARS</div>
+                <div style="font-family:'Archivo Narrow',sans-serif; font-weight:600; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#9FB3A5; margin-top:6px;">{{ p.m1v }}</div>
+              </div>
+              <div>
+                
+                
+              </div>
+            </div>
+            <a href="{{ p.href }}" style="display:inline-block; margin-top:26px; font-family:'Archivo',sans-serif; font-weight:700; font-size:14px; letter-spacing:0.1em; text-transform:uppercase; color:#0C1A0C; background:#28C3C2; padding:13px 22px; border-radius:100px; text-decoration:none;" style-hover="background:#EC5603;">View project →</a>
+          </div>
+        </div>
+      </sc-if>
+
+    </sc-for>
+  </section>
+
+  <!-- CTA -->
+  <section style="padding:80px 40px 100px; text-align:center;">
+    <div style="font-family:'Archivo Black',sans-serif; font-size:clamp(40px,8vw,120px); line-height:0.85; letter-spacing:-0.03em; color:#E8ECE4;">WANT THE<br><span style="color:#EC5603;">FULL REEL?</span></div>
+    <a href="#" data-em-user="josephadamlloyd" data-em-domain="gmail.com" style="display:inline-block; margin-top:36px; font-family:'Archivo',sans-serif; font-weight:700; font-size:15px; letter-spacing:0.1em; text-transform:uppercase; color:#0C1A0C; background:#28C3C2; padding:16px 30px; border-radius:100px; text-decoration:none;" style-hover="background:#EC5603;">Get in touch →</a>
+  </section>
+
+  <!-- LIGHTBOX -->
+  <sc-if value="{{ reel }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeReel }}" style="position:fixed; inset:0; z-index:100; background:rgba(6,12,8,0.94); display:flex; align-items:center; justify-content:center; padding:40px; cursor:zoom-out;">
+      <div style="width:min(100%,1000px);">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+          <div style="font-family:'Archivo',sans-serif; font-weight:800; font-size:14px; letter-spacing:0.14em; text-transform:uppercase; color:#EC5603;">{{ reel.title }}</div>
+          <div style="font-family:'Archivo',sans-serif; font-weight:700; font-size:24px; color:#E8ECE4; cursor:pointer;">✕</div>
+        </div>
+        <div style="position:relative; aspect-ratio:16/9; background:#06120A; border:2px solid #28C3C2; border-radius:10px; overflow:hidden;">
+          <image-slot id="{{ reel.fullId }}" src="{{ reel.fullSrc }}" shape="rect" placeholder="{{ reel.ph }}" style="display:block; width:100%; height:100%;"></image-slot>
+          <div style="position:absolute; inset:0; background:repeating-linear-gradient(0deg, rgba(40,195,194,0.07) 0px, rgba(40,195,194,0.07) 1px, transparent 1px, transparent 5px); pointer-events:none;"></div>
+          <div style="position:absolute; left:0; right:0; bottom:0; padding:18px 20px; display:flex; align-items:flex-end; gap:16px;">
+            <div style="display:flex; align-items:flex-end; gap:3px; height:32px;">
+              <div style="width:4px;background:#EC5603;animation:bar .9s ease-in-out infinite; height:40%;"></div>
+              <div style="width:4px;background:#28C3C2;animation:bar .9s ease-in-out .15s infinite; height:70%;"></div>
+              <div style="width:4px;background:#EC5603;animation:bar .9s ease-in-out .3s infinite; height:50%;"></div>
+              <div style="width:4px;background:#28C3C2;animation:bar .9s ease-in-out .45s infinite; height:85%;"></div>
+              <div style="width:4px;background:#EC5603;animation:bar .9s ease-in-out .6s infinite; height:35%;"></div>
+            </div>
+            <div style="flex:1; height:3px; background:#1E3A22; border-radius:2px; overflow:hidden;"><div style="width:34%; height:100%; background:#EC5603;"></div></div>
+            <div style="font-family:'Archivo Narrow',sans-serif; font-weight:700; font-size:13px; color:#28C3C2;">{{ reel.timer }}</div>
+          </div>
+        </div>
+        <div style="margin-top:12px; font-family:'Archivo Narrow',sans-serif; font-weight:500; font-size:13px; color:#9FB3A5; text-align:center;">Drop your real showreel poster into the frame · click anywhere to close</div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { reel: null };
+  renderVals() {
+    const open = (d) => this.setState({ reel: d });
+    const projects = [
+      { num: "02", title: "Twix Second Screen Stare Down", tag: "Twix · Super Bowl Campaign", eyebrow: "02 · Superbowl Campaign", award: true, awDad: true, awardText: "D&AD Yellow Pencil Winner", cat: "Brand Film", tv: true, notv: false, slot: "work-p5tv", vid: "twix-stare-down.mp4", href: "twix-stare-down.html", reelTimer: "FILM · 00:30",
+        lbTitle: "Twix · Second Screen Stare Down", lbTimer: "00:10 / 00:30", fullId: "p5-reel-full", fullPh: "drop Twix frame / mp4 poster — 16:9",
+        desc: "A placeholder summary for the Twix \"Second Screen Stare Down\" spot — swap in the real campaign description, talent, and where it ran.",
+        descParas: [
+          "Designed to capture the 79% of football fans scrolling on their phones during the Super Bowl, the Twix Second Screen Stare Down campaign challenged viewers to an interactive mobile staring contest with iconic rap duo the Ying Yang Twins for a chance to win two solid gold bars.",
+          "Taking this high-profile project from initial concept to final delivery in a rapid two-week window required managing the entire physical production and post-production solo. While collaborating on the initial script concept and talent management, all budget execution, production logistics, on-set filming, and final editing were handled single-handedly to meet the tight deadline."
+        ],
+        m1k: "Brand", m1v: "TV + social cut", m2k: "On time", m2v: "Every milestone" },
+      { num: "03", title: "Skittles Deliver the Rainbow", tag: "Skittles · Super Bowl Campaign", eyebrow: "03 · Superbowl Campaign", award: true, awClio: true, awardText: "Clio Award & One Club Grand Prix Winner", cat: "Brand Film", tv: true, notv: false, slot: "work-p2", vid: "skittles-rainbow.mp4", href: "skittles.html", reelTimer: "FILM · 00:30",
+        lbTitle: "Skittles · Deliver the Rainbow", lbTimer: "00:12 / 00:30", fullId: "p2-reel-full", fullPh: "drop Skittles frame / mp4 poster — 16:9",
+        desc: "Led a multi-million-dollar national campaign end-to-end — estimates, SOWs, vendor selection and delivery — without slipping the timeline.",
+        descParas: [
+          "For the Skittles Deliver the Rainbow Super Bowl campaign, the brand bypassed a traditional TV broadcast spot to execute a live, experiential commercial starring Elijah Wood, who was magically summoned to deliver candy directly to a contest winner's front lawn.",
+          "Contributing to the early creative direction involved collaborating on the overarching campaign concept and managing the extensive production logistics required for the ad. Hands-on execution focused on capturing custom on-set location photography and high-energy video assets, while concurrently driving the digital rollout across both the teaser phases and the primary social media campaigns."
+        ],
+        m1k: "$Ms", m1v: "Budget delivered", m2k: "On time", m2v: "Every milestone" },
+      { num: "04", title: "M&M's Spokescandies on Pause", tag: "Super Bowl Tv Spot", eyebrow: "04 · Superbowl Campaign", award: true, awCannes: true, awardText: "Cannes Lions Gold & Bronze Winner", cat: "Social Film", tv: true, notv: false, slot: "work-p3", vid: "mms-spokescandies.mp4", href: "spokescandies.html", reelTimer: "SOCIAL · 00:15",
+        lbTitle: "M&M's · Spokescandies on Pause", lbTimer: "00:06 / 00:15", fullId: "p3-reel-full", fullPh: "drop M&M's frame / mp4 poster — 16:9",
+        desc: "An always-on content engine producing 50–100 productions a year, with intake and tracking that kept quality high while spend stayed accountable.",
+        descParas: ["The M&M's Spokescandies on Pause Super Bowl campaign simulated an indefinite retirement of the brand's iconic mascots following full character redesigns, temporarily replacing them with comedian Maya Rudolph.", "Early involvement with major Super Bowl rollouts focused on production support, including managing pre-game teaser phases and tracking real-time digital conversations. On-set responsibilities centered on creative direction and capturing custom location photography, while supplementary duties required monitoring live public sentiment and assisting with rapid-response crisis communications during the viral brand stunt."],
+        m1k: "50–100", m1v: "Productions / yr", m2k: "1 system", m2v: "Intake to handoff" },
+      { num: "05", title: "5 Gum Masterpieces", tag: "5 Gum · Brand Campaign", eyebrow: "05 · Brand Activation", award: true, awSabre: true, awardText: "Sabre Award Winner", cat: "Brand Film", tv: true, notv: false, slot: "work-p4", vid: "5gum-masterpieces.mp4", href: "5-gum-masterpieces.html", reelTimer: "FILM · 00:30",
+        lbTitle: "5 Gum · Masterpieces", lbTimer: "00:14 / 00:30", fullId: "p4-reel-full", fullPh: "drop 5 Gum frame / mp4 poster — 16:9",
+        desc: "Built and maintained the vendor and freelancer network that creative leans on — vetted, rate-carded, and ready to staff on a day's notice.",
+        descParas: ["Over a four-year tenure, the 5 Gum: Masterpieces multi-year campaign fused music culture with brand identity by collaborating with major artists to turn real-world creative moments into tangible, fan-focused activations.", "Steering the strategic creative direction across successive annual rollouts featuring YUNGBLUD, JID, ZEDD, and Katseye required managing multi-million dollar budgets and complex celebrity talent relations. Direct hands-on execution included co-writing campaign scripts, capturing on-set location photography and film assets, leading final video editing, and guiding both global social media rollouts and real-time crisis communications."],
+        m1k: "100s", m1v: "Vetted partners", m2k: "<24h", m2v: "Staffing turnaround" },
+      { num: "06", title: "Other Work", tag: "Selected projects", tv: false, notv: true, slot: "work-p5", img: "scarjo-thumb.jpg", ph: "contact sheet — 16:9", href: "other-work.html",
+        desc: "A running set of stills from a decade on set, on location, and between takes.",
+        m1k: "2014–26", m1v: "On set & location", m2k: "", m2v: "" },
+    ];
+    projects.forEach((p) => { if (p.tv) p.open = () => open({ title: p.lbTitle, timer: p.lbTimer, fullId: p.fullId, ph: p.fullPh, fullSrc: p.vid || "" }); });
+    return {
+      reel: this.state.reel,
+      openLead: () => open({ title: "Snickers Bedtime · Showreel", timer: "00:46 / 02:14", fullId: "work-reel-full", ph: "drop showreel frame / mp4 poster — 16:9", fullSrc: "snickers-bedtime.mp4" }),
+      closeReel: () => this.setState({ reel: null }),
+      projects,
+    };
+  }
+  componentDidMount() {
+    const reveals = document.querySelectorAll(".js-reveal");
+    reveals.forEach((el) => {
+      el.style.opacity = "0";
+      el.style.transform = "translateY(40px)";
+      el.style.transition = "opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1)";
+    });
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.style.opacity = "1"; e.target.style.transform = "translateY(0)"; io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    reveals.forEach((el) => io.observe(el));
+    const logo = document.querySelector(".js-logo");
+    if (logo) {
+      let sc = false, hv = false;
+      const ap = () => { logo.style.opacity = hv ? "1" : (sc ? "0.5" : "1"); };
+      window.addEventListener("scroll", () => { sc = (window.scrollY || 0) > 10; ap(); }, { passive: true });
+      logo.addEventListener("mouseenter", () => { hv = true; ap(); });
+      logo.addEventListener("mouseleave", () => { hv = false; ap(); });
+      ap();
+    }
+  }
+}
+</script>
+</body>
+</html>

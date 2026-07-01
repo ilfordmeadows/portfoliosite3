@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Archivo:wght@400;500;600;700;800;900&amp;family=Archivo+Black&amp;family=Pirata+One&amp;family=Archivo+Narrow:wght@500;600;700&amp;family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,700;6..96,900&amp;display=swap" rel="stylesheet">
+<script src="./image-slot.js"></script>
+<script src="https://player.vimeo.com/api/player.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: #0C1A0C; }
+  ::selection { background: #EC5603; color: #0C1A0C; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @keyframes blink { 0%,49% { opacity: 1; } 50%,100% { opacity: 0; } }
+  @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+  @keyframes nameRise { 0% { opacity:0; transform:translateY(0.6em); } 100% { opacity:1; transform:translateY(0); } }
+  .js-name-rise span { display:inline-block; opacity:0; animation: nameRise .72s cubic-bezier(.2,.84,.3,1) both; }
+
+  @media (max-width: 768px){
+    html, body { overflow-x:hidden !important; }
+    header, section, footer { padding-left:22px !important; padding-right:22px !important; }
+    nav { padding-left:20px !important; padding-right:20px !important; }
+    nav > div { gap:18px !important; }
+    [data-stack]{ grid-template-columns:1fr !important; gap:30px !important; }
+    [data-meta]{ grid-template-columns:1fr 1fr !important; }
+    [data-hero3]{ grid-template-columns:1fr !important; justify-items:center !important; gap:20px !important; width:100% !important; }
+    [data-hero3] > div{ text-align:center !important; }
+    [data-hero3] > div:nth-child(2){ width:92vw !important; }
+    [data-workrow]{ grid-template-columns:1fr !important; gap:10px !important; }
+    [data-workrow] image-slot{ width:100% !important; height:auto !important; aspect-ratio:16/9 !important; margin-top:6px !important; }
+  }
+</style>
+</helmet>
+<div style="background:#0C1A0C; font-family:'Archivo',sans-serif; color:#E8ECE4; min-height:100vh; overflow-x:hidden; position:relative;">
+
+  <!-- NAV -->
+  <nav style="position:fixed; top:0; left:0; right:0; z-index:50; display:flex; align-items:center; justify-content:space-between; padding:20px 40px; mix-blend-mode:normal;">
+    <a href="index.html" class="js-logo" style="text-decoration:none; display:flex; align-items:flex-end; gap:2px; line-height:0.7; opacity:1; transition:opacity .3s ease;">
+      <span style="font-family:'Pirata One',serif; font-size:38px; color:#28C3C2; display:inline-block;">J</span>
+      <span style="font-family:'Pirata One',serif; font-size:38px; color:#28C3C2; display:inline-block; transform:rotate(180deg);">J</span>
+    </a>
+    <div style="display:flex; align-items:center; gap:34px; font-family:'Archivo',sans-serif; font-weight:700; font-size:13px; letter-spacing:0.14em; text-transform:uppercase;">
+      <a href="work.html" style="color:#E8ECE4; text-decoration:none;" style-hover="color:#EC5603;">Work</a>
+      <a href="about.html" style="color:#E8ECE4; text-decoration:none;" style-hover="color:#EC5603;">About</a>
+      <a href="#" data-em-user="josephadamlloyd" data-em-domain="gmail.com" style="color:#0C1A0C; background:#28C3C2; text-decoration:none; padding:9px 16px; border-radius:100px;" style-hover="background:#EC5603; color:#0C1A0C;">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header style="position:relative; background:#0C1A0C; padding:120px 0 44px; overflow:hidden; text-align:center;">
+    <!-- giant condensed name -->
+    <h1 class="js-parallax-name js-name-rise" style="margin:0 auto; font-family:'Anton',sans-serif; font-weight:400; color:#EC5603; font-size:clamp(78px,22.5vw,340px); line-height:0.86; letter-spacing:-0.005em; white-space:nowrap; text-transform:uppercase;">Joe Lloyd</h1>
+
+    <!-- middle row: CREATIVE · video · DIRECTOR & PRODUCER -->
+    <div data-hero3 style="display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:clamp(14px,3vw,42px); width:min(1560px,96vw); margin:clamp(26px,5vh,64px) auto 0;">
+      <div style="text-align:right; font-family:'Archivo Black',sans-serif; font-size:clamp(13px,1.9vw,30px); line-height:0.95; letter-spacing:0.005em; color:#28C3C2; text-transform:uppercase;">Creative<br>Director</div>
+
+      <div style="width:min(60vw,860px);">
+        <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:10px; font-family:'Archivo',sans-serif; font-weight:700; font-size:clamp(10px,1vw,13px); letter-spacing:0.2em; text-transform:uppercase; color:#9FB3A5;">
+          <span>Showreel</span>
+        </div>
+        <div class="js-parallax-vid" style="position:relative; aspect-ratio:16/9; overflow:hidden; background:#06120A; box-shadow:0 36px 90px rgba(0,0,0,0.55);">
+          <iframe class="js-reel-iframe" src="https://player.vimeo.com/video/1187325495?background=1&amp;autoplay=1&amp;muted=1&amp;loop=1&amp;autopause=0&amp;playsinline=1&amp;byline=0&amp;portrait=0&amp;title=0" title="Joe Lloyd — Showreel" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen="" style="position:absolute; inset:0; width:100%; height:100%; border:0; pointer-events:none;"></iframe>
+        </div>
+      </div>
+
+      <div style="text-align:left; font-family:'Archivo Black',sans-serif; font-size:clamp(13px,1.9vw,30px); line-height:0.95; letter-spacing:0.005em; color:#28C3C2; text-transform:uppercase;">Creative<br>Producer</div>
+    </div>
+
+    <!-- bio below the video -->
+    <p style="margin:clamp(30px,5vh,64px) auto 0; max-width:840px; padding:0 24px; font-family:'Archivo',sans-serif; font-weight:600; font-size:clamp(16px,1.7vw,22px); line-height:1.5; letter-spacing:-0.01em; color:#E8ECE4; text-wrap:pretty; text-align:center;">Over a decade running in-house production end-to-end for some of the world's largest brands. I direct, shoot, and edit the work myself, with credits on campaigns recognized at <span style="color:#EC5603;">Cannes Lions</span>, <span style="color:#EC5603;">the One Show</span>, and <span style="color:#EC5603;">D&amp;AD</span>.</p>
+  </header>
+
+  <!-- MARQUEE -->
+  <div style="border-top:1px solid #1E3A22; border-bottom:1px solid #1E3A22; overflow:hidden; white-space:nowrap; padding:18px 0; background:#0C1A0C;">
+    <div style="display:inline-block; animation:marquee 26s linear infinite; will-change:transform;">
+      <span class="js-marq" style="font-family:'Archivo Black',sans-serif; font-size:30px; letter-spacing:0.02em; text-transform:uppercase; color:#2D6C5E;">Trust with Brand Narrative&nbsp;&nbsp;✦&nbsp;&nbsp;PESO modeled RFP&nbsp;&nbsp;✦&nbsp;&nbsp;On time and in-budget&nbsp;&nbsp;✦&nbsp;&nbsp;Over a decade in global brand campaigns&nbsp;&nbsp;✦&nbsp;&nbsp;professional hands-on production knowledge&nbsp;&nbsp;✦&nbsp;&nbsp;Vendor Networks&nbsp;&nbsp;✦&nbsp;&nbsp;Rapid pace&nbsp;&nbsp;✦&nbsp;&nbsp;Modular creative&nbsp;&nbsp;✦&nbsp;&nbsp;Managing creative teams&nbsp;&nbsp;✦&nbsp;&nbsp;Trust with Brand Narrative&nbsp;&nbsp;✦&nbsp;&nbsp;PESO modeled RFP&nbsp;&nbsp;✦&nbsp;&nbsp;On time and in-budget&nbsp;&nbsp;✦&nbsp;&nbsp;Over a decade in global brand campaigns&nbsp;&nbsp;✦&nbsp;&nbsp;professional hands-on production knowledge&nbsp;&nbsp;✦&nbsp;&nbsp;Vendor Networks&nbsp;&nbsp;✦&nbsp;&nbsp;Rapid pace&nbsp;&nbsp;✦&nbsp;&nbsp;Modular creative&nbsp;&nbsp;✦&nbsp;&nbsp;Managing creative teams&nbsp;&nbsp;✦&nbsp;&nbsp;</span>
+    </div>
+  </div>
+
+  <!-- SELECTED WORK PREVIEW -->
+  <section style="padding:90px 40px 40px;">
+    <div class="js-reveal" style="display:flex; align-items:flex-end; justify-content:space-between; gap:20px; margin-bottom:36px;">
+      <h2 style="margin:0; font-family:'Archivo',sans-serif; font-weight:900; font-size:clamp(34px,5vw,64px); letter-spacing:-0.02em; color:#E8ECE4;">Selected Work</h2>
+      <a href="work.html" style="font-family:'Archivo',sans-serif; font-weight:700; font-size:14px; letter-spacing:0.1em; text-transform:uppercase; color:#28C3C2; text-decoration:none; white-space:nowrap;" style-hover="color:#EC5603;">All →</a>
+    </div>
+
+    <sc-for list="{{ projects }}" as="p" hint-placeholder-count="5">
+      <a data-workrow href="{{ p.href }}" class="js-reveal js-row" style="display:grid; grid-template-columns:64px 1fr auto 200px; gap:24px; align-items:center; padding:26px 12px; border-top:1px solid #1E3A22; text-decoration:none; transition:background .3s, padding .3s;" style-hover="background:#11251590;">
+        <span style="font-family:'Archivo Narrow',sans-serif; font-weight:700; font-size:15px; color:#2D6C5E;">{{ p.num }}</span>
+        <span style="font-family:'Archivo',sans-serif; font-weight:800; font-size:clamp(22px,3vw,38px); letter-spacing:-0.01em; color:#E8ECE4;">{{ p.title }}</span>
+        <span style="font-family:'Archivo Narrow',sans-serif; font-weight:600; font-size:13px; letter-spacing:0.12em; text-transform:uppercase; color:#EC5603;">{{ p.tag }}</span>
+        <image-slot id="{{ p.slot }}" src="{{ p.src }}" shape="rounded" radius="4" placeholder="{{ p.ph }}" style="display:block; width:200px; height:120px;"></image-slot>
+      </a>
+    </sc-for>
+    <div style="border-top:1px solid #1E3A22;"></div>
+  </section>
+
+  <!-- ABOUT TEASER / STATS -->
+  <section style="padding:80px 40px 90px;">
+    <div data-stack class="js-reveal" style="display:grid; grid-template-columns:1.2fr 1fr; gap:48px; align-items:end; flex-wrap:wrap;">
+      <div>
+        <div style="font-family:'Archivo',sans-serif; font-weight:700; font-size:12px; letter-spacing:0.2em; text-transform:uppercase; color:#28C3C2; margin-bottom:18px;">The Operating System</div>
+        <p style="margin:0; font-family:'Archivo',sans-serif; font-weight:700; font-size:clamp(26px,3.4vw,46px); line-height:1.15; letter-spacing:-0.01em; color:#E8ECE4;">I bring <span style="color:#EC5603;">structure</span> to fast-moving creative — timelines, estimates, SOWs, and the operational rigor that keeps quality high while spend stays <span style="color:#28C3C2;">accountable.</span></p>
+        <a href="about.html" style="display:inline-block; margin-top:30px; font-family:'Archivo',sans-serif; font-weight:700; font-size:14px; letter-spacing:0.1em; text-transform:uppercase; color:#0C1A0C; background:#28C3C2; padding:13px 22px; border-radius:100px; text-decoration:none;" style-hover="background:#EC5603;">About Joe →</a>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:1px; background:#1E3A22; border:1px solid #1E3A22;">
+        <sc-for list="{{ stats }}" as="s" hint-placeholder-count="4">
+          <div style="background:#0C1A0C; padding:26px 20px;">
+            <div style="font-family:'Archivo Black',sans-serif; font-size:{{ s.ks }}; color:#EC5603; line-height:0.95; white-space:nowrap;">{{ s.k }}</div>
+            <div style="font-family:'Archivo Narrow',sans-serif; font-weight:600; font-size:13px; letter-spacing:0.08em; text-transform:uppercase; color:#9FB3A5; margin-top:8px;">{{ s.v }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="border-top:1px solid #1E3A22; padding:60px 40px 40px;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:40px; flex-wrap:wrap;">
+      <div>
+        <div style="font-family:'Archivo Black',sans-serif; font-size:clamp(40px,7vw,96px); line-height:0.85; letter-spacing:-0.02em; color:#E8ECE4;">LET'S<br><span style="color:#EC5603;">BUILD.</span></div>
+      </div>
+      <div style="display:flex; gap:60px; flex-wrap:wrap;">
+        <div>
+          <div style="font-family:'Archivo Narrow',sans-serif; font-weight:600; font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:#2D6C5E; margin-bottom:14px;">Contact</div>
+          <a href="#" data-em-user="josephadamlloyd" data-em-domain="gmail.com" class="js-email" style="display:block; font-family:'Archivo',sans-serif; font-weight:600; font-size:17px; color:#28C3C2; text-decoration:none; margin-bottom:8px;" style-hover="color:#EC5603;">Hover For Email</a>
+          <a href="tel:+19084565800" class="js-phone" style="display:block; font-family:'Archivo',sans-serif; font-weight:600; font-size:17px; color:#28C3C2; text-decoration:none;" style-hover="color:#EC5603;">Click For Phone Number</a>
+        </div>
+        <div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex; justify-content:space-between; margin-top:50px; font-family:'Archivo Narrow',sans-serif; font-weight:500; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#2D6C5E;">
+      <span>© 2026 Joe Lloyd</span>
+      <span>CREATIVE DIRECTOR &amp; PRODUCER</span>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      projects: [
+        { num: "01", title: "Snickers: Bedtime", tag: "Snickers · TV Ad", slot: "home-p1", src: "saved/home-p1.webp", ph: "Snickers still", href: "snickers-bedtime.html" },
+        { num: "02", title: "Twix: Second Screen Stare Down", tag: "Twix · Superbowl Campaign", slot: "home-p5tv", src: "saved/home-p5tv.webp", ph: "Twix still", href: "twix-stare-down.html" },
+        { num: "03", title: "Skittles: Deliver the Rainbow", tag: "Skittles · Superbowl Campaign", slot: "home-p2", src: "saved/home-p2.webp", ph: "Skittles still", href: "skittles.html" },
+        { num: "04", title: "M&M's: Spokescandies on Pause", tag: "M&M's · Superbowl Campaign", slot: "home-p3", src: "saved/home-p3.webp", ph: "M&M's still", href: "spokescandies.html" },
+        { num: "05", title: "5 Gum: Masterpieces", tag: "5 Gum · Brand Activation", slot: "home-p4", src: "saved/home-p4.webp", ph: "5 Gum still", href: "5-gum-masterpieces.html" },
+        { num: "06", title: "Other Work", tag: "Various Selects", slot: "home-p5", src: "saved/home-p5.webp", ph: "contact sheet", href: "other-work.html" },
+      ],
+      stats: [
+        { k: "10+", ks: "clamp(18px,2.1vw,26px)", v: "Years producing" },
+        { k: "50–100", ks: "clamp(18px,2.1vw,26px)", v: "Productions / year" },
+        { k: "$0–$Multimillions", ks: "clamp(18px,2.1vw,26px)", v: "Budgets managed" },
+        { k: "10+", ks: "clamp(18px,2.1vw,26px)", v: "Global campaign awards" },
+      ],
+    };
+  }
+  componentDidMount() {
+    const root = this.el || document;
+    // letter-stagger reveal on the name
+    const nameEl = root.querySelector(".js-name-rise");
+    if (nameEl && !nameEl.dataset.split) {
+      const text = nameEl.textContent;
+      nameEl.textContent = "";
+      let i = 0;
+      for (const ch of text) {
+        const s = document.createElement("span");
+        if (ch === " ") { s.innerHTML = "&nbsp;"; } else { s.textContent = ch; }
+        s.style.animationDelay = (0.15 + i * 0.085) + "s";
+        nameEl.appendChild(s);
+        i++;
+      }
+      nameEl.dataset.split = "1";
+    }
+    // reveal on scroll
+    const reveals = root.querySelectorAll(".js-reveal");
+    reveals.forEach((el) => {
+      el.style.opacity = "0";
+      el.style.transform = "translateY(38px)";
+      el.style.transition = "opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1)";
+    });
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.style.opacity = "1";
+          e.target.style.transform = "translateY(0)";
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach((el) => io.observe(el));
+
+    // parallax
+    this._onScroll = () => {
+      const y = window.scrollY || 0;
+      const name = root.querySelector(".js-parallax-name");
+      const vid = root.querySelector(".js-parallax-vid");
+      if (name) name.style.transform = "translateY(" + (y * -0.04) + "px)";
+      if (vid) vid.style.transform = "translateY(" + (y * 0.06) + "px)";
+    };
+    window.addEventListener("scroll", this._onScroll, { passive: true });
+    this._onScroll();
+    const email = document.querySelector(".js-email");
+    if (email) {
+      email.addEventListener("mouseenter", () => { email.textContent = (window.__assembleEmail && window.__assembleEmail(email)) || email.textContent; });
+      email.addEventListener("mouseleave", () => { email.textContent = "Hover For Email"; });
+    }
+    const phone = document.querySelector(".js-phone");
+    if (phone) {
+      phone.addEventListener("click", (e) => {
+        if (phone.textContent !== "+1 (908) 456-5800") { e.preventDefault(); phone.textContent = "+1 (908) 456-5800"; }
+      });
+    }
+    const logo = document.querySelector(".js-logo");
+    if (logo) {
+      let sc = false, hv = false;
+      const ap = () => { logo.style.opacity = hv ? "1" : (sc ? "0.5" : "1"); };
+      window.addEventListener("scroll", () => { sc = (window.scrollY || 0) > 10; ap(); }, { passive: true });
+      logo.addEventListener("mouseenter", () => { hv = true; ap(); });
+      logo.addEventListener("mouseleave", () => { hv = false; ap(); });
+      ap();
+    }
+    this._initReel();
+  }
+  componentWillUnmount() {
+    if (this._onScroll) window.removeEventListener("scroll", this._onScroll);
+    if (this._reelEsc) document.removeEventListener("keydown", this._reelEsc, true);
+  }
+  _initReel() {
+    const box = document.querySelector(".js-reel-box");
+    const iframe = document.querySelector(".js-reel-iframe");
+    const overlay = document.querySelector(".js-reel-overlay");
+    const playBtn = document.querySelector(".js-reel-play");
+    const closeBtn = document.querySelector(".js-reel-close");
+    const hint = document.querySelector(".js-reel-hint");
+    if (!box || !iframe || !overlay || this._reelInit) return;
+    this._reelInit = true;
+
+    let player = null;
+    const makePlayer = () => {
+      if (player || !(window.Vimeo && window.Vimeo.Player)) return player;
+      try { player = new window.Vimeo.Player(iframe); } catch (e) {}
+      return player;
+    };
+
+    const boxBase = box.getAttribute("style");
+    let open = false;
+
+    const enter = () => {
+      if (open) return;
+      open = true;
+      box.style.position = "fixed";
+      box.style.inset = "0";
+      box.style.width = "100vw";
+      box.style.height = "100vh";
+      box.style.aspectRatio = "auto";
+      box.style.borderRadius = "0";
+      box.style.zIndex = "2147483647";
+      box.style.background = "#000";
+      box.style.boxShadow = "none";
+      if (playBtn) playBtn.style.display = "none";
+      if (hint) hint.style.display = "none";
+      if (closeBtn) closeBtn.style.display = "flex";
+      const p = makePlayer();
+      if (p) {
+        p.setMuted(false).catch(() => {});
+        p.setVolume(1).catch(() => {});
+        p.play().catch(() => {});
+        if (p.requestFullscreen) p.requestFullscreen().catch(() => {});
+      }
+    };
+
+    const exit = () => {
+      if (!open) return;
+      open = false;
+      if (document.fullscreenElement && document.exitFullscreen) {
+        try { document.exitFullscreen().catch(() => {}); } catch (e) {}
+      }
+      box.setAttribute("style", boxBase);
+      if (playBtn) playBtn.style.display = "";
+      if (hint) hint.style.display = "";
+      if (closeBtn) closeBtn.style.display = "none";
+      const p = makePlayer();
+      if (p) { p.setMuted(true).catch(() => {}); p.play().catch(() => {}); }
+    };
+
+    const toggle = () => { if (open) exit(); else enter(); };
+
+    overlay.addEventListener("click", toggle);
+    if (closeBtn) closeBtn.addEventListener("click", (e) => { e.stopPropagation(); exit(); });
+    this._reelEsc = (e) => { if (e.key === "Escape") exit(); };
+    document.addEventListener("keydown", this._reelEsc, true);
+
+    const tryAutoplay = () => {
+      const p = makePlayer();
+      if (p) { p.setMuted(true).then(() => p.play()).catch(() => {}); }
+      else setTimeout(tryAutoplay, 150);
+    };
+    tryAutoplay();
+  }
+}
+</script>
+</body>
+</html>

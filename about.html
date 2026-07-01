@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&amp;family=Archivo+Black&amp;family=Pirata+One&amp;family=Archivo+Narrow:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<script src="./image-slot.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: #0C1A0C; }
+  ::selection { background: #EC5603; color: #0C1A0C; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @keyframes blink { 0%,49% { opacity: 1; } 50%,100% { opacity: 0; } }
+  @keyframes photoFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-16px); } }
+  @keyframes photoSpin { to { transform: rotate(360deg); } }
+
+  @media (max-width: 768px){
+    html, body { overflow-x:hidden !important; }
+    header, section, footer { padding-left:22px !important; padding-right:22px !important; }
+    nav { padding-left:20px !important; padding-right:20px !important; }
+    nav > div { gap:18px !important; }
+    [data-stack]{ grid-template-columns:1fr !important; gap:30px !important; }
+    [data-meta]{ grid-template-columns:1fr 1fr !important; }
+    [data-hero3]{ grid-template-columns:1fr !important; justify-items:center !important; gap:20px !important; width:100% !important; }
+    [data-hero3] > div{ text-align:center !important; }
+    [data-hero3] > div:nth-child(2){ width:92vw !important; }
+    [data-workrow]{ grid-template-columns:1fr !important; gap:10px !important; }
+    [data-workrow] image-slot{ width:100% !important; height:auto !important; aspect-ratio:16/9 !important; margin-top:6px !important; }
+  }
+</style>
+</helmet>
+<div style="background:#0C1A0C; font-family:'Archivo',sans-serif; color:#E8ECE4; min-height:100vh; overflow-x:hidden;">
+
+  <!-- NAV -->
+  <nav style="position:fixed; top:0; left:0; right:0; z-index:50; display:flex; align-items:center; justify-content:space-between; padding:20px 40px; background:linear-gradient(to bottom, #0C1A0C, rgba(12,26,12,0));">
+    <a href="index.html" class="js-logo" style="text-decoration:none; display:flex; align-items:flex-end; gap:2px; line-height:0.7; opacity:1; transition:opacity .3s ease;">
+      <span style="font-family:'Pirata One',serif; font-size:38px; color:#28C3C2;">J</span>
+      <span style="font-family:'Pirata One',serif; font-size:38px; color:#28C3C2; transform:rotate(180deg);">J</span>
+    </a>
+    <div style="display:flex; align-items:center; gap:34px; font-family:'Archivo',sans-serif; font-weight:700; font-size:13px; letter-spacing:0.14em; text-transform:uppercase;">
+      <a href="work.html" style="color:#E8ECE4; text-decoration:none;" style-hover="color:#EC5603;">Work</a>
+      <a href="about.html" style="color:#EC5603; text-decoration:none;">About</a>
+      <a href="#" data-em-user="josephadamlloyd" data-em-domain="gmail.com" style="color:#0C1A0C; background:#28C3C2; text-decoration:none; padding:9px 16px; border-radius:100px;" style-hover="background:#EC5603;">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header style="padding:150px 40px 50px;">
+    <div data-stack style="display:grid; grid-template-columns:1.4fr 0.85fr; gap:48px; align-items:end;">
+      <div>
+        <div style="display:flex; align-items:center; gap:10px; font-family:'Archivo',sans-serif; font-weight:800; font-size:12px; letter-spacing:0.2em; text-transform:uppercase; color:#28C3C2; margin-bottom:24px;">
+          <span style="width: 7px; height: 7px; border-radius: 50%; background: rgb(236, 86, 3); animation: 1.4s steps(1) 0s infinite normal none running blink;"></span>
+          About Joe Lloyd:</div>
+        <h1 style="margin:0; font-family:'Archivo Black',sans-serif; font-size:clamp(52px,9vw,150px); line-height:0.82; letter-spacing:-0.03em; color:#E8ECE4;">A DECADE<br>OF <span style="color:#EC5603;">RIGOR.</span></h1>
+      </div>
+      <div style="position:relative; width:62%; margin-left:auto; aspect-ratio:1; filter:drop-shadow(0 24px 50px rgba(0,0,0,0.5));">
+        <div style="position:absolute; inset:-16px; border-radius:50%; background:conic-gradient(from 0deg, #EC5603, #28C3C2, #2D6C5E, #EC5603); animation:photoSpin 7s linear infinite;"></div>
+        <div style="position:absolute; inset:-7px; border-radius:50%; background:#0C1A0C;"></div>
+        <div style="position:absolute; inset:0; border-radius:50%; overflow:hidden; background:#06120A;">
+          <img src="joe-portrait.jpeg" alt="Joe Lloyd" style="width:100%; height:100%; object-fit:cover; object-position:center 18%; transform:scale(1.15); transform-origin:center 18%; display:block;">
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- BIG BIO STATEMENT -->
+  <section style="padding:60px 40px 70px; border-top:1px solid #1E3A22;">
+    <div data-stack style="display:grid; grid-template-columns:200px 1fr; gap:40px;">
+      <div style="font-family:'Archivo Narrow',sans-serif; font-weight:700; font-size:13px; letter-spacing:0.12em; text-transform:uppercase; color:#2D6C5E; padding-top:14px;">The short version</div>
+      <p style="margin:0; font-family:'Archivo',sans-serif; font-weight:700; font-size:clamp(24px,3.2vw,44px); line-height:1.2; letter-spacing:-0.01em; color:#E8ECE4;">I'm a Creative Producer &amp; Director with over a decade running in-house production end-to-end — from brief through <span style="color: rgb(40, 195, 194);">final delivery.</span> I deliver 50–100 productions a year on time and on budget, managing budgets from zero production spend to <span style="color: rgb(236, 86, 3);">multi-million-dollar campaigns.</span></p>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div style="border-top:1px solid #1E3A22; border-bottom:1px solid #1E3A22; overflow:hidden; white-space:nowrap; padding:16px 0;">
+    <div style="display:inline-block; animation:marquee 28s linear infinite; will-change:transform;">
+      <span style="font-family:'Archivo Black',sans-serif; font-size:26px; text-transform:uppercase; color:#1E3A22;">Trust with Brand Narrative&nbsp;✦&nbsp;PESO modeled RFP&nbsp;✦&nbsp;On time and in-budget&nbsp;✦&nbsp;Over a decade in global brand campaigns&nbsp;✦&nbsp;professional hands-on production knowledge&nbsp;✦&nbsp;Vendor Networks&nbsp;✦&nbsp;Rapid pace&nbsp;✦&nbsp;Modular creative&nbsp;✦&nbsp;Managing creative teams&nbsp;✦&nbsp;Trust with Brand Narrative&nbsp;✦&nbsp;PESO modeled RFP&nbsp;✦&nbsp;On time and in-budget&nbsp;✦&nbsp;Over a decade in global brand campaigns&nbsp;✦&nbsp;professional hands-on production knowledge&nbsp;✦&nbsp;Vendor Networks&nbsp;✦&nbsp;Rapid pace&nbsp;✦&nbsp;Modular creative&nbsp;✦&nbsp;Managing creative teams&nbsp;✦&nbsp;</span>
+    </div>
+  </div>
+
+  <!-- EXPERIENCE TIMELINE -->
+  <section style="padding:80px 40px;">
+    <div style="display:flex; align-items:baseline; gap:16px; margin-bottom:44px;">
+      <h2 style="margin:0; font-family:'Archivo',sans-serif; font-weight:900; font-size:clamp(30px,4.4vw,58px); letter-spacing:-0.02em; color:#E8ECE4;">Experience</h2>
+      <span style="font-family:'Archivo Narrow',sans-serif; font-weight:600; font-size:13px; letter-spacing:0.1em; text-transform:uppercase; color:#2D6C5E;">/ 2014 — Present</span>
+    </div>
+    <sc-for list="{{ timeline }}" as="t" hint-placeholder-count="4">
+      <div data-stack class="js-reveal js-row" style="display:grid; grid-template-columns:140px 1fr auto; gap:30px; align-items:baseline; padding:28px 12px; border-top:1px solid #1E3A22; transition:background .3s;" style-hover="background:#11251590;">
+        <div style="font-family:'Archivo Black',sans-serif; font-size:22px; color:#28C3C2;">{{ t.year }}</div>
+        <div>
+          <div style="font-family:'Archivo',sans-serif; font-weight:800; font-size:clamp(20px,2.4vw,30px); color:#E8ECE4;">{{ t.role }}</div>
+          <div style="font-family:'Archivo',sans-serif; font-weight:500; font-size:15px; color:#B8C7BC; margin-top:6px; max-width:560px;">{{ t.note }}</div>
+        </div>
+        <div style="font-family:'Archivo Narrow',sans-serif; font-weight:600; font-size:13px; letter-spacing:0.1em; text-transform:uppercase; color:#EC5603; white-space:nowrap;">{{ t.org }}</div>
+      </div>
+    </sc-for>
+    <div style="border-top:1px solid #1E3A22;"></div>
+
+    <!-- RESUME DOWNLOAD -->
+    <div class="js-reveal" style="margin-top:40px; display:flex; align-items:center; justify-content:space-between; gap:32px; flex-wrap:wrap; background:#0E2012; border:1px solid #1E3A22; border-radius:10px; padding:34px 38px;">
+      <div>
+        <div style="font-family:'Archivo Narrow',sans-serif; font-weight:600; font-size:13px; letter-spacing:0.12em; text-transform:uppercase; color:#2D6C5E;">The full record</div>
+        <div style="font-family:'Archivo',sans-serif; font-weight:900; font-size:clamp(26px,3.2vw,42px); letter-spacing:-0.02em; color:#E8ECE4; margin-top:6px;">Download my resumé</div>
+        <div style="font-family:'Archivo',sans-serif; font-weight:500; font-size:16px; color:#B8C7BC; margin-top:8px;">Roles, selected campaign credits, and skills — PDF.</div>
+      </div>
+      <a href="https://drive.google.com/uc?export=download&amp;id=1p1e9a9T-k4N2iQiszs9JpbqQVdtgKWiN" download="Joe-Lloyd-Resume.pdf" style="display:inline-flex; align-items:center; gap:12px; font-family:'Archivo',sans-serif; font-weight:700; font-size:15px; letter-spacing:0.1em; text-transform:uppercase; color:#0C1A0C; background:#28C3C2; padding:16px 28px; border-radius:100px; text-decoration:none; white-space:nowrap;" style-hover="background:#EC5603;">
+        <span style="font-size:18px;">↓</span> Download PDF
+      </a>
+    </div>
+  </section>
+
+  <!-- PHILOSOPHY -->
+  <section style="padding:70px 40px; border-top:1px solid #1E3A22;">
+    <div style="display:flex; align-items:baseline; gap:16px; margin-bottom:44px;">
+      <h2 style="margin:0; font-family:'Archivo',sans-serif; font-weight:900; font-size:clamp(30px,4.4vw,58px); letter-spacing:-0.02em; color:#E8ECE4;">Production Philosophy</h2>
+      
+    </div>
+    <div data-stack style="display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:#1E3A22; border:1px solid #1E3A22;">
+      <sc-for list="{{ principles }}" as="pr" hint-placeholder-count="3">
+        <div class="js-reveal" style="background:#0C1A0C; padding:38px 30px 44px;">
+          <div style="font-family:'Archivo Black',sans-serif; font-size:34px; color:#2D6C5E; line-height:0.9;">{{ pr.num }}</div>
+          <h3 style="margin:24px 0 0; font-family:'Archivo',sans-serif; font-weight:800; font-size:24px; letter-spacing:-0.01em; color:#EC5603;">{{ pr.title }}</h3>
+          <p style="margin:14px 0 0; font-size:15px; line-height:1.6; color:#B8C7BC;">{{ pr.body }}</p>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section style="padding:70px 40px 90px; border-top:1px solid #1E3A22;">
+    <div class="js-reveal" style="max-width:720px; margin:0 auto; background:#0E2012; border:1px solid #1E3A22; border-radius:8px; padding:44px 44px 40px;">
+      <div style="font-family:'Archivo Black',sans-serif; font-size:48px; color:#2D6C5E; line-height:0.5; height:24px;">“</div>
+      <p style="margin:18px 0 30px; font-family:'Archivo',sans-serif; font-weight:600; font-size:clamp(19px,2.1vw,26px); line-height:1.5; color:#E8ECE4;">People are always asking me, "I love your content! What agency are you using?" and I always tell them, "We have a one-man creative agency: Joe."</p>
+      <div style="display:flex; align-items:center; gap:14px;">
+        <image-slot id="rev-1" src="saved/rev-1.webp" shape="circle" placeholder="" style="display:block; width:56px; height:56px;"></image-slot>
+        <div>
+          <div style="font-family:'Archivo',sans-serif; font-weight:800; font-size:16px; color:#28C3C2;">Anton Vincent</div>
+          <div style="font-family:'Archivo Narrow',sans-serif; font-weight:600; font-size:12px; letter-spacing:0.06em; text-transform:uppercase; color:#9FB3A5; margin-top:2px;">PRESIDENT, MARS SNACKING</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER CTA -->
+  <footer style="border-top:1px solid #1E3A22; padding:70px 40px 50px;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:30px; flex-wrap:wrap;">
+      <div style="font-family:'Archivo Black',sans-serif; font-size:clamp(40px,7vw,96px); line-height:0.85; letter-spacing:-0.02em; color:#E8ECE4;">LET'S<br><span style="color:#EC5603;">WORK.</span></div>
+      <a href="#" data-em-user="josephadamlloyd" data-em-domain="gmail.com" class="js-email" style="font-family:'Archivo',sans-serif; font-weight:700; font-size:15px; letter-spacing:0.1em; text-transform:uppercase; color:#0C1A0C; background:#28C3C2; padding:16px 30px; border-radius:100px; text-decoration:none;" style-hover="background:#EC5603;">Email Me →</a>
+    </div>
+    <div style="display:flex; justify-content:space-between; margin-top:46px; font-family:'Archivo Narrow',sans-serif; font-weight:500; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#2D6C5E;">
+      <span>© 2026 Joe Lloyd</span>
+      <span>Creative Producer</span>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      principles: [
+        { num: "01", title: "Structure first", body: "Fast-moving creative needs rails, not brakes. Timelines, estimates, and SOWs that protect the work while it moves." },
+        { num: "02", title: "Accountable spend", body: "From zero production budget to multi-million campaigns — I monitor spend and ROI so quality stays high and numbers stay honest." },
+        { num: "03", title: "Brief to delivery", body: "One owner from kickoff to final asset handoff. Intake, tracking, vendor management, and the handoff that closes the loop." },
+      ],
+      timeline: [
+        { year: "2026—Now", role: "Global Brand PR & Creative Sr. Manager", org: "Mars Veterinary Health", note: "Lead creative production for global brand and PR moments — producing, shooting, and editing brand films, campaign stills, and event coverage for markets worldwide, building work in-house that would otherwise go to agencies." },
+        { year: "2022—2026", role: "Creative Manager, External Communications", org: "Mars Snacking", note: "On-set creative for tier-one campaigns — including Skittles \"Deliver the Rainbow\" (One Show Grand Prix) and the M&M's Super Bowl shoot (Cannes Lions Gold). Day-to-day production partner to BBDO and Weber Shandwick." },
+        { year: "2019—2022", role: "Communications & Creative Specialist", org: "Mars Snacking", note: "Hired as the function's first dedicated in-house creative after pitching leadership a plan to replace agency spend. Built the photo and video capability from scratch." },
+        { year: "2017—2019", role: "M&M's Production Team Member", org: "Mars Snacking", note: "Manufacturing operations and quality control on the M&M's line — while pitching the comms team for two years on what in-house creative could save in agency spend." },
+        { year: "2016—2018", role: "Artist & Editor", org: "DC Comics", note: "Ink and color production on flagship DC titles under monthly deadlines, maintaining visual continuity for globally recognized characters." },
+        { year: "2015—2016", role: "Artist & Editing Consultant", org: "Marvel Comics", note: "Ink, color, and editorial consulting across Marvel properties." },
+      ],
+      reviews: [
+        { quote: "Joe is the person you want holding the budget and the calendar. Nothing slips, and the work somehow comes out better for it.", name: "Alex Berman", role: "Creative Director", slot: "rev-1" },
+        { quote: "He built our production pipeline from literally nothing into something the whole brand team relies on. Total operator.", name: "Maya Okafor", role: "Brand Marketing Lead", slot: "rev-2" },
+        { quote: "Estimates you can trust, vendors who pick up the phone, and a producer who actually protects the crew. Rare combination.", name: "Daniel Reyes", role: "Director / DP", slot: "rev-3" },
+        { quote: "Joe makes finance's job easy. Spend is tracked, ROI is visible, and there are never surprises at reconciliation.", name: "Priya Nair", role: "Finance Partner", slot: "rev-4" },
+      ],
+    };
+  }
+  componentDidMount() {
+    const reveals = document.querySelectorAll(".js-reveal");
+    reveals.forEach((el) => {
+      el.style.opacity = "0";
+      el.style.transform = "translateY(38px)";
+      el.style.transition = "opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1)";
+    });
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.style.opacity = "1"; e.target.style.transform = "translateY(0)"; io.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    reveals.forEach((el) => io.observe(el));
+    const logo = document.querySelector(".js-logo");
+    if (logo) {
+      let sc = false, hv = false;
+      const ap = () => { logo.style.opacity = hv ? "1" : (sc ? "0.5" : "1"); };
+      window.addEventListener("scroll", () => { sc = (window.scrollY || 0) > 10; ap(); }, { passive: true });
+      logo.addEventListener("mouseenter", () => { hv = true; ap(); });
+      logo.addEventListener("mouseleave", () => { hv = false; ap(); });
+      ap();
+    }
+    const email = document.querySelector(".js-email");
+    if (email) {
+      email.addEventListener("mouseenter", () => { if (!email.dataset.copied) email.textContent = (window.__assembleEmail && window.__assembleEmail(email)) || email.textContent; });
+      email.addEventListener("mouseleave", () => { if (!email.dataset.copied) email.textContent = "Email Me →"; });
+    }
+  }
+}
+</script>
+</body>
+</html>
